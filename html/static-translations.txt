@@ -2459,71 +2459,13 @@ Create_poll {
   ja: アンケートを作成
   zh: 创建投票
 }
-No_IP_address_check {
-  en: Turn off IP address checking so multiple voters can vote from the same network address.
-  uk {
-   Вимкніть перевірку IP-адреси, щоб кілька
-    виборців могли голосувати з однієї
-    мережевої адреси.
-  }
-  hi {
-   आईपी एड्रेस चेकिंग बंद करें
-    ताकि एक ही नेटवर्क एड्रेस
-    से कई मतदाता वोट कर सकें।
-  }
-  ta: ஒரே நெட்வொர்க் முகவரியிலிருந்து பல வாக்காளர்கள் வாக்களிக்க IP முகவரியைச் சரிபார்ப்பதை முடக்கவும்.
-  ko: 여러 유권자가 동일한 네트워크 주소에서 투표할 수 있도록 IP 주소 확인을 끕니다.
-  de: Deaktivieren Sie die Überprüfung der IP-Adresse, damit mehrere Wähler von derselben Netzwerkadresse aus abstimmen können.
-  fr: Désactivez la vérification de l'adresse IP afin que plusieurs électeurs puissent voter à partir de la même adresse réseau.
-  es: Desactive la verificación de la dirección IP para que varios votantes puedan votar desde la misma dirección de red.
-  it: Disattiva il controllo dell'indirizzo IP in modo che più votanti possano votare dallo stesso indirizzo di rete.
-  nl: Schakel IP-adrescontrole uit, zodat meerdere kiezers vanaf hetzelfde netwerkadres kunnen stemmen.
-  ja: 複数の投票者が同じネットワーク アドレスから投票できるように、IP アドレス チェックをオフにします。
-  zh: 关闭 IP 地址检查，以便多个选民可以从同一网络地址投票。
+Allow_repeat_voting {
+  en: Let each voter vote as many times as they like.
 }
-No_IP_address_check_expl {
+Allow_repeat_voting_expl {
   en {
-    By default, CIVS only allows one vote per IP address in public polls, which discourages people from voting multiple times but by no means stops them from doing that if they are determined.  When voters are behind a VPN, this rule unfortunately prevents people from voting at all. This option turns off the IP address check so that people can vote from behind a VPN.
+    By default a public poll gives each browser a token it remembers the poll by, and turns away a second vote carrying the same token. Because the token follows the browser rather than the network, voters who share a network address, an office connection or a VPN are not mistaken for one another. The check discourages a casual second vote and catches an honest mistake; it does not stop anyone determined, who need only clear their browser storage. Tick this box to remove the check altogether, so that nothing limits how often one person may vote.
   }
-  uk {
-    За замовчуванням CIVS дозволяє лише один
-    голос за IP-адресу в публічних
-    опитуваннях, що не заохочує людей
-    голосувати кілька разів, але жодним
-    чином не заважає їм робити це, якщо
-    вони рішучі. Коли виборці перебувають
-    за VPN, це правило, на жаль, не дозволяє
-    людям голосувати взагалі. Цей
-    параметр вимикає перевірку IP-адреси,
-    щоб люди могли голосувати через VPN.
-  }
-  hi {
-    डिफ़ॉल्ट रूप से, CIVS
-    सार्वजनिक चुनावों में
-    प्रति आईपी पते पर केवल एक
-    वोट की अनुमति देता है, जो
-    लोगों को कई बार मतदान करने
-    से हतोत्साहित करता है
-    लेकिन किसी भी तरह से
-    उन्हें ऐसा करने से रोकता
-    है यदि वे दृढ़ हैं। जब
-    मतदाता वीपीएन के पीछे होते
-    हैं, तो यह नियम दुर्भाग्य
-    से लोगों को मतदान करने से
-    रोकता है। यह विकल्प आईपी
-    एड्रेस चेक को बंद कर देता
-    है ताकि लोग वीपीएन के पीछे
-    से वोट कर सकें।
-  }
-  ta:  இயல்பாக, CIVS பொது வாக்கெடுப்புகளில் ஒரு IP முகவரிக்கு ஒரு வாக்கை மட்டுமே அனுமதிக்கிறது, இது பலமுறை வாக்களிப்பதை ஊக்கப்படுத்துகிறது, ஆனால் அவர்கள் உறுதியாக இருந்தால் அதைச் செய்வதிலிருந்து அவர்களை எந்த வகையிலும் தடுக்காது. வாக்காளர்கள் VPNக்குப் பின்னால் இருக்கும்போது, இந்த விதி துரதிருஷ்டவசமாக மக்கள் வாக்களிப்பதைத் தடுக்கிறது. இந்த விருப்பம் ஐபி முகவரி சரிபார்ப்பை முடக்குகிறது, இதனால் மக்கள் VPNக்குப் பின்னால் இருந்து வாக்களிக்க முடியும்.
-  ko:  기본적으로 CIVS는 공개 투표에서 IP 주소당 하나의 투표만 허용하므로 사람들이 여러 번 투표하는 것을 권장하지 않지만 결정된 경우 투표를 중단하지는 않습니다. 유권자가 VPN 뒤에 있을 때 이 규칙은 불행하게도 사람들이 전혀 투표하지 못하게 합니다. 이 옵션은 사람들이 VPN 뒤에서 투표할 수 있도록 IP 주소 확인을 끕니다.
-  de:  Standardmäßig erlaubt CIVS nur eine Stimme pro IP-Adresse in öffentlichen Umfragen, was Menschen davon abhält, mehrmals abzustimmen, sie aber keineswegs davon abhält, dies zu tun, wenn sie entschlossen sind. Wenn sich Wähler hinter einem VPN befinden, verhindert diese Regel leider, dass Menschen überhaupt wählen können. Diese Option deaktiviert die Überprüfung der IP-Adresse, sodass Benutzer hinter einem VPN abstimmen können.
-  fr:  Par défaut, la CIVS n'autorise qu'un seul vote par adresse IP dans les sondages publics, ce qui décourage les gens de voter plusieurs fois mais ne les empêche en aucun cas de le faire s'ils sont déterminés. Lorsque les électeurs sont derrière un VPN, cette règle empêche malheureusement les gens de voter du tout. Cette option désactive la vérification de l'adresse IP afin que les gens puissent voter derrière un VPN.
-  es:  De forma predeterminada, CIVS solo permite un voto por dirección IP en las encuestas públicas, lo que desalienta a las personas a votar varias veces, pero de ninguna manera les impide hacerlo si están determinados. Cuando los votantes están detrás de una VPN, esta regla desafortunadamente evita que las personas voten. Esta opción desactiva la verificación de la dirección IP para que las personas puedan votar detrás de una VPN.
-  it:  Per impostazione predefinita, CIVS consente solo un voto per indirizzo IP nei sondaggi pubblici, il che scoraggia le persone dal votare più volte ma non impedisce loro di farlo se sono determinate. Quando gli elettori sono dietro una VPN, questa regola purtroppo impedisce alle persone di votare. Questa opzione disattiva il controllo dell'indirizzo IP in modo che le persone possano votare da dietro una VPN.
-  nl:  CIVS staat standaard slechts één stem per IP-adres toe in openbare peilingen, wat mensen ontmoedigt om meerdere keren te stemmen, maar ze er in geen geval van weerhoudt om dat te doen als ze vastbesloten zijn. Wanneer kiezers achter een VPN zitten, verhindert deze regel helaas dat mensen überhaupt kunnen stemmen. Deze optie schakelt de IP-adrescontrole uit, zodat mensen van achter een VPN kunnen stemmen.
-  ja:  デフォルトでは、CIVS は公開投票で IP アドレスごとに 1 票のみを許可します。これにより、人々は複数回投票することを思いとどまりますが、決心した場合は決して投票を止めることはありません。有権者が VPN の背後にいる場合、残念ながらこのルールにより、人々はまったく投票できなくなります。このオプションは IP アドレス チェックをオフにして、ユーザーが VPN の背後から投票できるようにします。
-  zh:  默认情况下，CIVS 只允许在公共投票中为每个 IP 地址投一票，这会阻止人们多次投票，但绝不会阻止他们在确定后这样做。 When voters are behind a VPN, this rule unfortunately prevents people from voting at all.此选项关闭 IP 地址检查，以便人们可以从 VPN 后面投票。
 }
 result_addrs_label {
   en {

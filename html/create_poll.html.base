@@ -264,8 +264,8 @@ body.appendChild(create_header("@Create_a_poll@", "@lang2@"))
 </div>
 <div id='no_IP_check_div'>
   <input type="checkbox" name=no_IP_check id=no_IP_check value="yes"
-         title="@No_IP_address_check_expl@">
-  <label for=no_IP_check>@No_IP_address_check@</label>
+         title="@Allow_repeat_voting_expl@">
+  <label for=no_IP_check>@Allow_repeat_voting@</label>
 </div>
 
 <br><div class="emphasized">@Make_sure_your_address_is_correct@</div>

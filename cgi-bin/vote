@@ -50,6 +50,14 @@ my $js_ui = 1;
 if (defined($proportional) && defined($use_combined_ratings) &&
     $proportional eq 'yes' && $use_combined_ratings) { $js_ui = 0; }
 
+# In a public poll checking the device, the voter is known by a token in
+# a cookie rather than by their network address. This has to happen
+# before HTML_Header, which writes the response header and will not
+# write another; see DeviceToken.
+my $device_token = ($public eq 'yes' && $no_IP_check eq 'cookie')
+    ? DeviceToken()
+    : '';
+
 if ($js_ui) {
     HTML_Header($tx->page_header_CIVS_Vote($title),
         'qrcode.min.js',
@@ -66,9 +74,14 @@ CheckNotStopped;
 if ($public ne 'yes') {
     CheckVoterKey($voter_key);
 } else {
-    my $voter_id = ($reveal_voters eq 'yes')
-        ? param('email_address') || $remote_ip_address
+    # The token is hashed with the poll, so what one poll records tells
+    # nothing about the voter's part in any other.
+    my $device_id = $device_token
+        ? civs_hash($device_token, $election_id)
         : $remote_ip_address;
+    my $voter_id = ($reveal_voters eq 'yes')
+        ? param('email_address') || $device_id
+        : $device_id;
     $voter_id = encode('utf-8', $voter_id); # ensure it's a byte string
     if (!ElectionUsesAuthorizationKey()) {
         # for backward compatibility and publicized polls
@@ -96,7 +109,11 @@ if ($receipt ne '') {
 }
 
 if (!$ballot_key && (!$allow_debug_votes || !$local_debug)) {
-    if ($public eq 'no' || $no_IP_check eq 'no' || $reveal_voters eq 'yes') {
+    # 'yes' asks for no check at all; 'no' checks the network address;
+    # 'cookie' checks the device token. A browser refusing the cookie
+    # gets a fresh token each visit, so in that mode it is never found
+    # to have voted.
+    if ($public eq 'no' || $reveal_voters eq 'yes' || $no_IP_check ne 'yes') {
         CheckNotVoted($voter_key);   # does not return if they have voted
     }
 }

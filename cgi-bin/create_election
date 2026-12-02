@@ -186,7 +186,15 @@ SetBinaryParameter('allow_voting', 'no');
 SetBinaryParameter('no_opinion', 'no');
 SetBinaryParameter('shuffle', 'yes');
 SetBinaryParameter('external_ballots', 'no');
-SetBinaryParameter('no_IP_check', 'no');
+
+# Whether a public poll checks that a voter has not voted already.
+# Left alone it recognizes the voter by a token their browser keeps
+# ('cookie'); ticked, it checks nothing ('yes').
+#
+# Older polls may also hold 'no', which checks the voter's network
+# address. That setting is still supported but only for old polls.
+$edata{'no_IP_check'} =
+    ((param('no_IP_check') // '') eq 'yes') ? 'yes' : 'cookie';
 my $publicize = SetBinaryParameter('publicize', 'no');
 if ($public eq 'no') { $publicize = 'no'; }
 

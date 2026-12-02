@@ -155,6 +155,11 @@ perl "$here/test-voting.pl" "$inst" "$root"
 report voting $?
 
 echo
+echo "=== revoting: how a public poll recognizes a repeat voter ==="
+perl "$here/test-revoting.pl" "$inst" "$root"
+report revoting $?
+
+echo
 echo "=== results: one report per question ==="
 perl "$here/test-results.pl" "$inst" "$root"
 report results $?

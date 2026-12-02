@@ -72,10 +72,17 @@ list of voters; in public elections there is no list of voters
 and anyone receiving the appropriate election URL is able to vote.
 A private election offers much stronger security and
 authenticity guarantees. In particular, in public elections
-the IP address of the voter is used to determine whether
+the voter is recognized by a token their browser keeps in a
+cookie, and this is what determines whether
 that voter has already cast a vote. A malicious voter can
-easily cast multiple votes, which is as good as one can
-reasonably expect a public election to be. For private
+easily cast multiple votes, by clearing the cookie, which is as
+good as one can reasonably expect a public election to be.
+Polls created before this was introduced instead compare the
+voter&rsquo;s IP address, and continue to do so; new polls cannot
+be set up that way, because one address is shared by everyone
+behind a NAT or a VPN, so such a poll turns away voters who
+have not voted at all.
+For private
 elections, voters receive a unique key by e-mail that
 permits them to vote just once. Further attempts to vote
 will be rejected. Voters can also be reissued voter keys without
@@ -275,6 +282,10 @@ of the voter.
 Because the IP address in a public election is hashed using
 the authorization key, server compromise does not enable the
 attacker to determine the IP addresses by dictionary attack.
+A poll that recognizes voters by browser token records no
+address at all, and what it does record is the token hashed
+together with the poll&rsquo;s identifier, so the stored values of
+two polls cannot be matched up to follow a voter between them.
 Of course, if the attacker has obtained the authorization
 key for that election (perhaps because the attacker is a voter in
 the election), a dictionary attack becomes possible.
@@ -337,7 +348,9 @@ and the network are trusted components of the system.
 <li><strong>Malicious voter.</strong>  In a private election, there
 is nothing that a malicious voter can do to damage confidentiality
 or integrity.  In a public election, a malicious voter can vote
-multiple times by using a different IP address for each vote.
+multiple times by clearing the browser token between votes, or,
+in an older poll that compares addresses, by using a different
+IP address for each vote.
 If a voter in a private election
 claims that they did not receive their voter key,
 the same key can be reissued without giving them the ability

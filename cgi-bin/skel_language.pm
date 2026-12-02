@@ -232,6 +232,15 @@ sub style_file {
 # sub Voters_can_choose_No_opinion {
 #     'Voters can choose &ldquo;No opinion&rdquo;.'
 # }
+# sub Repeat_votes_checked_by_device {
+#   'Revoting is prevented from the same browser, using cookies.'
+# }
+# sub Repeat_votes_checked_by_address {
+#   'Revoting is prevented based on the IP address of the voter.'
+# }
+# sub Repeat_votes_not_checked {
+#     'Nothing limits how often one person may vote.'
+# }
 # sub Voting_is_disabled_during_writeins {
 #     'Voting is disabled during the write-in period.'
 # }

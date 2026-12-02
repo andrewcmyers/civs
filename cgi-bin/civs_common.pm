@@ -33,7 +33,7 @@ BEGIN {
                       $languages $tx &FileTimestamp &BR &Filter
                       &TrySomePolls &AcquireGlobalLock &ReleaseGlobalLock
                       &VerifyUpload &hexdump &toNatural &natParam &toBoolean
-                      &boolParam &bytesParam &fixUTF);
+                      &boolParam &bytesParam &fixUTF &DeviceToken);
     $ENV{'PATH'} = $ENV{'PATH'}.'@ADDTOPATH@';
 }
 
@@ -43,7 +43,7 @@ BEGIN {
 # however, so that the flag has the correct (package-global) scope.  The
 # initialization of the flag, on the other hand, has to be inside
 # the constructor, so that it is executed before any errors are encountered
-# in parsing the rest of the file.  Complicated enough?
+# in parsing the rest of the file.
 # The same holds for the other variables involved in printing fatal
 # errors to the browser.
 our $local_debug;
@@ -101,6 +101,12 @@ our $private_host_id_file = $home.'/private_host_id';
 our $nonce_seed_file = $home.'/nonce_seed';
 our $civs_header_printed = 0;
 our $html_header_printed = 0;
+
+# Cookies to send with the response. HTML_Header writes the header once
+# and latches $generated_header, so anything to be sent has to be in
+# here before the first call; see DeviceToken.
+our @pending_cookies = ();
+our $device_cookie_name = 'civs_device';
 
 init();
 
@@ -180,6 +186,13 @@ sub GetPrivateHostID {
     close(HOSTID);
 }
 
+sub ResponseHeader {
+    my @args = (-charset => 'utf-8', -content_language => $tx->lang,
+                -referrer_policy => 'no-referrer');
+    push @args, (-cookie => [@pending_cookies]) if @pending_cookies;
+    return header(@args);
+}
+
 sub HTML_Header {
     my $title = shift;
     my @js = @_;
@@ -188,8 +201,7 @@ sub HTML_Header {
       if ($#js < 0) {
         # The meta tag below says the same thing, but only takes effect once
         # the parser reaches it; the header covers the whole response.
-        print header(-charset => 'utf-8', -content_language => $tx->lang,
-                     -referrer_policy => 'no-referrer'),
+        print ResponseHeader(),
               start_html(
                 -title => $title,
                 -lang => $tx->lang,
@@ -218,8 +230,7 @@ sub HTML_Header {
             push @scripts,
                 { 'src' => ('@CIVSURL@/' . $script . '?v=@ASSET_VERSION@') };
         }
-        print header(-charset => 'utf-8', -content_language => $tx->lang,
-                     -referrer_policy => 'no-referrer'),
+        print ResponseHeader(),
               start_html(
                 -title => $title,
                 -lang => $tx->lang,
@@ -369,6 +380,41 @@ sub SecureNonce {
 # must be strings of bytes (0-255).
 sub civs_hash {
     substr(md5_hex(@_), 0, 16)
+}
+
+# $bytes random bytes, as lowercase hex. Avoids taking the global lock.
+sub RandomHex {
+    my ($bytes) = @_;
+    my $buf;
+    if (open(my $urandom, '<:raw', '/dev/urandom')) {
+        my $got = read($urandom, $buf, $bytes);
+        close($urandom);
+        return unpack('H*', $buf) if defined($got) && $got == $bytes;
+    }
+    Log("Could not read $bytes bytes from /dev/urandom");
+    return SecureNonce();
+}
+
+# The token identifying this browser, issuing one if it arrived without.
+#
+# Returns '' if the response header has already gone out, since a
+# cookie issued after that could not be sent and the caller would be
+# left believing a brand-new browser had voted.
+sub DeviceToken {
+    my $token = cookie($device_cookie_name);
+    return $token if defined($token) && $token =~ m/\A[0-9a-f]{32}\z/;
+    return '' if $generated_header;
+    $token = RandomHex(16);
+    push @pending_cookies, cookie(
+        -name     => $device_cookie_name,
+        -value    => $token,
+        -path     => $civs_bin_path,
+        -expires  => '+1y',
+        -httponly => 1,
+        -samesite => 'Lax',
+        -secure   => ('@PROTO@' eq 'https')
+    );
+    return $token;
 }
 
 my $filter_tags = '@FILTER_TAGS@';

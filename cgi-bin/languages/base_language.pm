@@ -350,6 +350,18 @@ sub Poll_results_available_to_all_voters_when_poll_completes {
 sub Voters_can_choose_No_opinion {
     'Voters can choose &ldquo;No opinion&rdquo;.'
 }
+# How a public poll tells that someone has voted already. Said on the
+# control page because a supervisor hearing that a voter was wrongly
+# turned away cannot otherwise find out which of these is in force.
+sub Repeat_votes_checked_by_device {
+    'Revoting is prevented from the same browser, using cookies.'
+}
+sub Repeat_votes_checked_by_address {
+    'Revoting is prevented based on the IP address of the voter.'
+}
+sub Repeat_votes_not_checked {
+    'Nothing limits how often one person may vote.'
+}
 sub Voting_is_disabled_during_writeins {
     'Voting is disabled during the write-in period.'
 }

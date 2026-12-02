@@ -230,6 +230,18 @@ if ($no_opinion eq 'yes') {
     print $tx->Voters_can_choose_No_opinion, br(), $cr;
 }
 
+# Only a public poll has to work out who a voter is; a private one knows
+# them by the key they were sent.
+if ($public eq 'yes') {
+    if ($no_IP_check eq 'yes') {
+        print $tx->Repeat_votes_not_checked, br(), $cr;
+    } elsif ($no_IP_check eq 'cookie') {
+        print $tx->Repeat_votes_checked_by_device, br(), $cr;
+    } else {
+        print $tx->Repeat_votes_checked_by_address, br(), $cr;
+    }
+}
+
 # Proportional representation is settled question by question, and does
 # nothing for a question that elects a single winner.
 for (my $i = 0; $i < $num_questions; $i++) {

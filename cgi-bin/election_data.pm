@@ -113,6 +113,9 @@ sub ReadElectionData {
         external_ballots => $eref->{'external_ballots'} // 'no',
         reveal_voters    => $eref->{'reveal_voters'} // '',
         restrict_results => $eref->{'restrict_results'} // 'no',
+        # 'cookie', 'no' (check the network address) or 'yes' (check
+        # nothing). A poll created before the setting existed stores
+        # nothing and reads as 'no', which is what it has always done.
         no_IP_check      => $eref->{'no_IP_check'} // 'no',
         email_load       => $eref->{'email_load'},   # timestamp num_mails
         num_votes        => $vref->{'num_votes'} || 0,
