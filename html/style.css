@@ -1,3 +1,6 @@
+/* The page is designed for a light background throughout. */
+html { color-scheme: light }
+
 body, table, p, ul, li, td  {
     font-family: Verdana, Helvetica, Arial, sans-serif;
     font-size: 100%;
@@ -135,15 +138,19 @@ h1  { font-size: 5vmin; text-align: center; max-width: 120ex}
 h2  { font-size: 140%; }
 h3  { font-size: 120%; }
 form, input, textarea { font-size: 100%; }
-input[type="file"] { background-color: #f8f0d0 }
+input[type="file"] { background-color: #f8f0d0; color: #222 }
+/* Every rule that sets a background on a control sets its text color too:
+   left to the browser, the two can be chosen under different assumptions. */
 input, textarea, button { font-family: Verdana, Helvetica, sans-serif;
-           background-color: #fff8e0 }
+           background-color: #fff8e0;
+           color: #222 }
 button.small_button { font-size: 80% }
 button.hide_details { margin-left: 2ex }
 
 input#vote {font-size:130%; font-weight: normal; background-color: #ffc;
+            color: #222;
             margin: 0 auto}
-input#vote:hover, input[type="submit"]:hover {background-color: #ff4}
+input#vote:hover, input[type="submit"]:hover {background-color: #ff4; color: #222}
 
 input[type="button"], button {
     border-radius: 5px; -moz-border-radius: 5px; -webkit-border-radius: 5px;
@@ -153,6 +160,7 @@ input[type="button"], button, input[type="text"] {
 input[type="submit"] {
     border-radius: 5px; -moz-border-radius: 5px; -webkit-border-radius: 5px;
     background-color: #ffc;
+    color: #222;
     border: 1px solid #666;
 }
 input[type="button"].preview {
@@ -166,7 +174,8 @@ input[type="file"]:hover,
   input[type="button"]:hover,
   input[type="text"]:hover,
   textarea:hover {
-    background-color: #eec
+    background-color: #eec;
+    color: #222
 }
 /* input[type=text]:active, textarea:active, input[type=file]:active
     {background-color: #ffa}  -- a little too 'active' */

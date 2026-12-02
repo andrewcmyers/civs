@@ -1,3 +1,5 @@
+html { color-scheme: light }
+
 body, table, p, ul, li, td  {
     font-family: Verdana, Arial, helvetica, sans-serif;
     font-size: 100%;
@@ -50,8 +52,9 @@ div.emphasized {
 }
 
 input#vote {font-size:130%; font-weight: medium; background-color: #dd8;
+            color: black;
             margin: 0 auto}
-input#vote:hover {background-color: #ff6}
+input#vote:hover {background-color: #ff6; color: black}
 
 span.explain {font-size: 75%; color: #404040 }
 
@@ -82,10 +85,11 @@ h1  { font-size: 200%; text-align: center}
 h2  { font-size: 140%; }
 h3  { font-size: 120%; }
 form, input, textarea { font-size: 100%; }
-input[type=file] { background-color: #f8f0d0 }
+input[type=file] { background-color: #f8f0d0; color: black }
 input, textarea, button { font-family: Verdana, helvetica, Arial, sans-serif;
-           background-color: #fff8e0 }
-input:hover, button:hover, textarea:hover {background-color: #eeb}
+           background-color: #fff8e0;
+           color: black }
+input:hover, button:hover, textarea:hover {background-color: #eeb; color: black}
 /* input[type=text]:active, textarea:active, input[type=file]:active
     {background-color: #ffa}  -- a little too 'active' */
 
