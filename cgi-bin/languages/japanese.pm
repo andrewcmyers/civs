@@ -1064,7 +1064,7 @@ sub activation_code {
 sub someone_has_requested_activation {
     my ($self, $address, $code, $mail_mgmt_url) = @_;
   "投票で投票するために、CIVS 投票システムが電子メール アドレス <$address> を有効にするように誰かが要求しました。このアドレスを有効にするには、次の有効化コードが必要です。
- $コード
+ $code
 このリクエストを開始した覚えがない場合は、このメールを無視してかまいません。
 このリンクを使用して、CIVS からの電子メールを制御します: $mail_mgmt_url。"
 }
